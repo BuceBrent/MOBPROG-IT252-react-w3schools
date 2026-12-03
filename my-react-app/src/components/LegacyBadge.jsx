@@ -4,10 +4,10 @@ class LegacyBadge extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      campus: props.campus || 'Magallanes, Makati City',
+      campus: props.campus || 'Makati City | Magallanes',
       institution: props.institution || 'Asia Pacific College',
-      program: props.program || 'BS Information Technology',
-      yearLevel: props.yearLevel || '2nd Year Undergraduate',
+      program: props.program || 'BSIT',
+      yearLevel: props.yearLevel || '2nd Year',
       school:
         props.school || 'School of Computing and Information Technologies',
     };
