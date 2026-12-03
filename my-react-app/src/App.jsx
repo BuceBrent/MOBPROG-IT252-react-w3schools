@@ -1,179 +1,103 @@
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useCallback,
-  useTransition,
-  useContext,
-  Suspense,
-  lazy,
-} from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import headerStyles from './components/Header.module.css';
-import LegacyBadge from './components/LegacyBadge';
-import ProjectCard from './components/ProjectCard';
-import Modal from './components/Modal';
-import withLogger from './hoc/withLogger';
-import './styles/global.css';
-import './styles/variables.scss';
+import { useState } from "react";
+import "./App.css";
 
-const ContactForm = lazy(() => import('./components/ContactForm'));
-
-const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
-
-const projects = [
-  {
-    id: 1,
-    title: 'Throttle Therapy Motorbike Travel Blog',
-    course: 'WEBPROG',
-    techStack: ['HTML5', 'CSS3 Grid', 'Flexbox'],
-    isCompleted: true,
-  },
-  {
-    id: 2,
-    title: 'Navig8 IT Career Roadmap',
-    course: 'USERDES',
-    techStack: ['HTML5', 'CSS3', 'Bootstrap 5'],
-    isCompleted: true,
-  },
-  {
-    id: 3,
-    title: 'APC Student Portfolio Lab',
-    course: 'MOBPROG',
-    techStack: ['React', 'Sass', 'Vite'],
-    isCompleted: false,
-  },
+// ✏️ EDIT THESE: make the profile yours
+const PLAYER = { first: "Faizal", last: "Saha", role: "Mobile Programming Student", school: "MOBPROG IT252 · AY 2026-2027" };
+const SKILLS = [["React", 70], ["JavaScript", 75], ["HTML & CSS", 85], ["Git & GitHub", 65]];
+const GAMES = [
+  { name: "Mobile Legends", genre: "MOBA", hours: "2,000+", note: "Main role: Jungler" },
+  { name: "Valorant", genre: "Tactical FPS", hours: "800", note: "Rank: Gold" },
+  { name: "Minecraft", genre: "Sandbox", hours: "1,200", note: "Builds big redstone farms" },
+  { name: "Genshin Impact", genre: "Action RPG", hours: "600", note: "AR 55 and counting" },
 ];
+const QUESTS = ["Create a React app with Vite", "Push the project to GitHub", "Build the personal profile page", "Deploy the site on Vercel"];
+const ACCENTS = [["Blue", "#4a3cff"], ["Orange", "#ff6a2b"], ["Pink", "#e8369b"], ["Teal", "#00a896"]];
 
-const PortfolioContent = () => {
-  const { state, dispatch } = useContext(ThemeContext);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [filter, setFilter] = useState('ALL');
-  const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    document.title = state.darkMode
-      ? 'APC Portfolio (Dark)'
-      : 'APC Portfolio (Light)';
-  }, [state.darkMode]);
-
-  const filteredProjects = useMemo(() => {
-    return projects.filter((p) => (filter === 'ALL' ? true : p.isCompleted));
-  }, [filter]);
-
-  const handleSelectProject = useCallback((title) => {
-    setSelectedProject(title);
-  }, []);
-
-  const handleFilterChange = (newFilter) => {
-    startTransition(() => {
-      setFilter(newFilter);
-    });
-  };
-
+function Letters({ text }) {
   return (
-    <div
-      style={{
-        backgroundColor: state.darkMode ? '#121212' : '#f9f9f9',
-        color: state.darkMode ? '#ffffff' : '#121212',
-        minHeight: '100vh',
-      }}
-    >
-      <LegacyBadge />
-
-      <nav className={headerStyles.navbar}>
-        <h2>Rhona-Mae Prudenciado | APC</h2>
-        <div>
-          <Link
-            to="/"
-            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
-          >
-            Projects
-          </Link>
-          <Link
-            to="/contact"
-            style={{ color: 'white', marginRight: '15px', textDecoration: 'none' }}
-          >
-            Contact
-          </Link>
-          <button
-            type="button"
-            onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-            style={{
-              backgroundColor: '#f2a900',
-              color: '#003366',
-              borderColor: '#f2a900',
-              fontWeight: 700,
-            }}
-          >
-            {state.darkMode ? 'Light' : 'Dark'}
-          </button>
-        </div>
-      </nav>
-
-      <main className="container">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <div style={{ marginBottom: '1rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => handleFilterChange('ALL')}
-                  >
-                    All Projects
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleFilterChange('COMPLETED')}
-                    style={{ marginLeft: '10px' }}
-                  >
-                    Completed Only
-                  </button>
-                  {isPending && <span> Filtering...</span>}
-                </div>
-
-                <div className="project-grid">
-                  {filteredProjects.map((proj) => (
-                    <LoggedProjectCard
-                      key={proj.id}
-                      {...proj}
-                      onSelect={handleSelectProject}
-                    />
-                  ))}
-                </div>
-              </>
-            }
-          />
-
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<div>Loading Contact Form...</div>}>
-                <ContactForm />
-              </Suspense>
-            }
-          />
-        </Routes>
-      </main>
-
-      <Modal
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-        projectTitle={selectedProject}
-      />
-    </div>
+    <span className="word" aria-label={text}>
+      {text.split("").map((c, i) => (
+        <span key={i} aria-hidden="true" style={{ animationDelay: `${i * 70}ms` }}>{c}</span>
+      ))}
+    </span>
   );
-};
+}
 
 export default function App() {
+  const [accent, setAccent] = useState(ACCENTS[0][1]);
+  const [game, setGame] = useState(GAMES[0]);
+  const [done, setDone] = useState([true, true, true, false]);
+  const count = done.filter(Boolean).length;
+  const toggle = (i) => setDone(done.map((d, j) => (j === i ? !d : d)));
+
   return (
-    <ThemeProvider>
-      <Router>
-        <PortfolioContent />
-      </Router>
-    </ThemeProvider>
+    <div className="app" style={{ "--accent": accent }}>
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {Array(4).fill("Player one is ready ★ Level 5 ★ Now building in React ★ ").map((t, i) => <span key={i}>{t}</span>)}
+        </div>
+      </div>
+
+      <main className="bento">
+        <section className="tile name">
+          <h1>
+            <Letters text={PLAYER.first} />
+            <Letters text={PLAYER.last} />
+          </h1>
+          <p>{PLAYER.role}</p>
+          <p className="soft">{PLAYER.school}</p>
+        </section>
+
+        <section className="tile theme">
+          <h2>Pick your color</h2>
+          <div className="swatches">
+            {ACCENTS.map(([n, c]) => (
+              <button key={n} aria-label={n} aria-pressed={accent === c} className="swatch" style={{ background: c }} onClick={() => setAccent(c)} />
+            ))}
+          </div>
+        </section>
+
+        <section className="tile skills">
+          <h2>Skills</h2>
+          {SKILLS.map(([n, v]) => (
+            <div className="skill" key={n}>
+              <span>{n}</span>
+              <div className="track"><div className="fill" style={{ width: `${v}%` }} /></div>
+              <b>{v}</b>
+            </div>
+          ))}
+        </section>
+
+        <section className="tile games">
+          <h2>Game library</h2>
+          <div className="chips">
+            {GAMES.map((g) => (
+              <button key={g.name} className={g.name === game.name ? "chip on" : "chip"} onClick={() => setGame(g)}>{g.name}</button>
+            ))}
+          </div>
+          <div className="detail">
+            <strong>{game.name}</strong>
+            <span>{game.genre} · {game.hours} hours</span>
+            <span>{game.note}</span>
+          </div>
+        </section>
+
+        <section className="tile quests">
+          <h2>Quests</h2>
+          <p className="soft">{count} of {QUESTS.length} complete</p>
+          {QUESTS.map((q, i) => (
+            <label key={q} className={done[i] ? "quest done" : "quest"}>
+              <input type="checkbox" checked={done[i]} onChange={() => toggle(i)} />
+              {q}
+            </label>
+          ))}
+        </section>
+
+        <section className="tile level">
+          <span className="big">5</span>
+          <span>Current level</span>
+        </section>
+      </main>
+    </div>
   );
 }
