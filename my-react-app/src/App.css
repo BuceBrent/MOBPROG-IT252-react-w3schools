@@ -1,0 +1,13 @@
+.hello-world-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f0f4ff 0%, #dfeaff 100%);
+}
+
+.hello-world-page h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  color: #1f2937;
+  margin: 0;
+  letter-spacing: -0.06em;
+}
