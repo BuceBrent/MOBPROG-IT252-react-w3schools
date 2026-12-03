@@ -3,7 +3,7 @@ function App() {
     <div className="App">
       <h1>Hello MOBPROG IT252 World!</h1>
       <h1> Happy 2026 SoCITFest </h1>
-      <h3>Zcendreigh Desoloc</h3>
+      <h3>Brent Yram P. Buce</h3>
       </div>
   );
 }
