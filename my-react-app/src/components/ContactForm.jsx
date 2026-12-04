@@ -1,71 +1,71 @@
-import { useRef, useState } from "react";
+import { useRef, useState } from 'react';
 
-function ContactForm() {
+// Controlled inputs: text, email, textarea, select, radio, checkbox
+// Uncontrolled input + refs: file input, focus management
+export default function ContactForm() {
+  const [form, setForm] = useState({ name: '', email: '', topic: 'project', contact: 'email', message: '', agree: false });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
   const nameRef = useRef(null);
-  const emailRef = useRef(null);
-  const subjectRef = useRef(null);
-  const messageRef = useRef(null);
+  const fileRef = useRef(null);
 
-  const [status, setStatus] = useState("");
+  const onChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((f) => ({ ...f, [name]: type === 'checkbox' ? checked : value }));
+  };
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const next = {};
+    if (!form.name.trim()) next.name = 'Enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
+    if (form.message.trim().length < 10) next.message = 'Write at least 10 characters.';
+    if (!form.agree) next.agree = 'Please accept to continue.';
+    setErrors(next);
+    if (Object.keys(next).length) { nameRef.current?.focus(); return; }
+    console.log('Submitted', form, fileRef.current?.files[0]?.name);
+    setSent(true);
+  };
 
-    const name = nameRef.current.value.trim();
-    const email = emailRef.current.value.trim();
-    const subject = subjectRef.current.value.trim();
-    const message = messageRef.current.value.trim();
-
-    if (!name || !email || !subject || !message) {
-      setStatus("Please complete all fields.");
-      return;
-    }
-
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-
-    const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    setStatus("Opening your email application...");
-    window.location.href = mailto;
-  }
+  if (sent) return <p>Thanks, {form.name}. Your message was sent.</p>;
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Your Name"
-        ref={nameRef}
-        required
-      />
-
-      <input
-        type="email"
-        placeholder="Your Email"
-        ref={emailRef}
-        required
-      />
-
-      <input
-        type="text"
-        placeholder="Subject"
-        ref={subjectRef}
-        required
-      />
-
-      <textarea
-        placeholder="Your Message"
-        rows="5"
-        ref={messageRef}
-        required
-      />
-
-      <button type="submit" className="primary-button">
-        Send Message →
-      </button>
-
-      {status && <p className="form-status">{status}</p>}
+    <form onSubmit={onSubmit} noValidate>
+      <label>Name
+        <input ref={nameRef} name="name" value={form.name} onChange={onChange} />
+        {errors.name && <span className="error">{errors.name}</span>}
+      </label>
+      <label>Email
+        <input type="email" name="email" value={form.email} onChange={onChange} />
+        {errors.email && <span className="error">{errors.email}</span>}
+      </label>
+      <label>Topic
+        <select name="topic" value={form.topic} onChange={onChange}>
+          <option value="project">New project</option>
+          <option value="job">Job offer</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Reply by</legend>
+        {['email', 'phone'].map((v) => (
+          <label key={v} className="inline">
+            <input type="radio" name="contact" value={v} checked={form.contact === v} onChange={onChange} /> {v}
+          </label>
+        ))}
+      </fieldset>
+      <label>Message
+        <textarea name="message" rows="4" value={form.message} onChange={onChange} />
+        {errors.message && <span className="error">{errors.message}</span>}
+      </label>
+      <label>Attachment (optional)
+        <input type="file" ref={fileRef} />
+      </label>
+      <label className="inline">
+        <input type="checkbox" name="agree" checked={form.agree} onChange={onChange} /> I agree to be contacted
+      </label>
+      {errors.agree && <span className="error">{errors.agree}</span>}
+      <button className="btn" type="submit">Send message</button>
     </form>
   );
 }
-
-export default ContactForm;

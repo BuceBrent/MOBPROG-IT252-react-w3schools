@@ -1,12 +1,17 @@
-$primary-color: #3b82f6;
-$secondary-color: #60a5fa;
-$background-dark: #0b1120;
-$surface-dark: #111c30;
-$text-primary: #f8fafc;
-$text-secondary: #94a3b8;
-$border-color: #24334b;
+// Sass: variables, map, @each loop, interpolation, mixin
+$themes: (
+  light: (bg: #eef1f6, surface: #ffffff, text: #14213d, muted: #5a6478, accent: #2f5bff, line: #d3d9e6),
+  dark:  (bg: #0f1420, surface: #181f30, text: #e6eaf2, muted: #9aa5bd, accent: #8fb0ff, line: #2a3450)
+);
+$radius: 14px;
+$bp-mobile: 640px;
 
-$font-main: "Inter", sans-serif;
+@mixin mobile { @media (max-width: $bp-mobile) { @content; } }
 
-$transition: all 0.3s ease;
-$border-radius: 14px;
+@each $name, $tokens in $themes {
+  $selector: if($name == light, ':root, [data-theme="light"]', '[data-theme="dark"]');
+  #{$selector} {
+    @each $key, $value in $tokens { --#{$key}: #{$value}; }
+  }
+}
+:root { --radius: #{$radius}; }

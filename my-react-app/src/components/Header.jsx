@@ -1,35 +1,22 @@
-import { Link } from "react-router-dom";
-import { useTheme } from "../context/ThemeContext";
-import styles from "./Header.module.css";
+import { NavLink, Link } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
+import styles from './Header.module.css';
 
-function Header() {
-  const { theme, toggleTheme } = useTheme();
-
+export default function Header() {
+  const { mode, dispatch } = useTheme();
+  const cls = ({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`;
   return (
     <header className={styles.header}>
-      <div className={styles.nav}>
-        <Link to="/" className={styles.logo}>
-          My<span>Portfolio.</span>
-        </Link>
-
-        <nav className={styles.links}>
-          <Link to="/">Home</Link>
-          <Link to="/projects">Projects</Link>
-          <a href="/#about">About</a>
-          <a href="/#contact">Contact</a>
+      <div className={styles.inner}>
+        <Link to="/" className={styles.logo}>Your Name</Link>
+        <nav className={styles.nav} aria-label="Main">
+          <NavLink to="/" end className={cls}>Home</NavLink>
+          <NavLink to="/projects" className={cls}>Projects</NavLink>
+          <button className={styles.toggle} onClick={() => dispatch({ type: 'TOGGLE' })}>
+            {mode === 'light' ? 'Dark' : 'Light'} mode
+          </button>
         </nav>
-
-        <button
-          className={styles.themeButton}
-          onClick={toggleTheme}
-          aria-label="Toggle theme"
-        >
-          {theme === "dark" ? "☀️" : "🌙"}
-        </button>
       </div>
     </header>
   );
 }
-
-export default Header;
-

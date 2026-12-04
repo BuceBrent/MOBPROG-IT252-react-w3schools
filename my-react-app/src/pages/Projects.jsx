@@ -1,83 +1,40 @@
-import Header from "../components/Header";
-import ProjectCard from "../components/ProjectCard";
+import { useMemo, useState } from 'react';
+import ProjectCard from '../components/ProjectCard';
+import Modal from '../components/Modal';
+import withLogger from '../hoc/withLogger';
+
+// EDIT THIS: your school and personal projects
+const PROJECTS = [
+  { id: 1, title: 'Study Planner', tag: 'Personal', summary: 'Plan deadlines and exams with reminders.' },
+  { id: 2, title: 'Capstone: Library System', tag: 'School', summary: 'Book borrowing system for our department.' },
+  { id: 3, title: 'Class Notes Site', tag: 'School', summary: 'Shared notes for my section, built with React.' },
+  { id: 4, title: 'Budget Tracker', tag: 'Personal', summary: 'Track weekly allowance and spending.' }
+];
 
 function Projects() {
-  const projects = [
-    {
-      title: "Personal Portfolio Website",
-      category: "Web Development",
-      description:
-        "A responsive personal website featuring my profile, technical skills, and student projects.",
-      technologies: ["React", "JavaScript", "CSS"],
-    },
-    {
-      title: "Expense Tracker",
-      category: "JavaScript Application",
-      description:
-        "An application that allows users to record, organize, and calculate their expenses.",
-      technologies: ["HTML", "CSS", "Vanilla JavaScript"],
-    },
-    {
-      title: "TechZone Computer Supplies",
-      category: "Database Management",
-      description:
-        "A database design project for a computer accessories store, including customer, order, product, and payment records.",
-      technologies: ["MySQL", "ERD", "Database Design"],
-    },
-    {
-      title: "DSWD Donation Management",
-      category: "Python Application",
-      description:
-        "A donation management application designed to organize records, inventory, and reporting activities.",
-      technologies: ["Python", "Application Development"],
-    },
-    {
-      title: "Bake'd Website",
-      category: "Frontend Development",
-      description:
-        "A pastry business website featuring a product menu, gallery, and customer inquiry section.",
-      technologies: ["HTML", "CSS", "Bootstrap"],
-    },
-  ];
+  const [filter, setFilter] = useState('All');
+  const [selected, setSelected] = useState(null);
+  const tags = ['All', ...new Set(PROJECTS.map((p) => p.tag))];
+  const visible = useMemo(() => PROJECTS.filter((p) => filter === 'All' || p.tag === filter), [filter]);
 
   return (
-    <>
-      <Header />
-
-      <main>
-        <section className="projects-hero">
-          <div className="container">
-            <p className="section-label">MY WORK & EXPERIENCE</p>
-            <h1 className="section-title">My Projects</h1>
-
-            <p className="section-description">
-              A collection of my academic activities, personal
-              projects, and practical experiences in Information
-              Technology.
-            </p>
-          </div>
-        </section>
-
-        <section>
-          <div className="container">
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project.title}
-                  {...project}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <p>© 2026 Brent Yram Buce. All Rights Reserved.</p>
-      </footer>
-    </>
+    <section className="container page">
+      <h1>Projects</h1>
+      <div className="filters">
+        {tags.map((t) => (
+          <button key={t} className={`btn ${t === filter ? '' : 'ghost'}`} onClick={() => setFilter(t)}>{t}</button>
+        ))}
+      </div>
+      <div className="grid">
+        {visible.map((p) => <ProjectCard key={p.id} project={p} onOpen={setSelected} />)}
+      </div>
+      {selected && (
+        <Modal title={selected.title} onClose={() => setSelected(null)}>
+          <p>{selected.summary}</p>
+          <p>A {selected.tag.toLowerCase()} project. Add your tools, role, and GitHub / live links here.</p>
+        </Modal>
+      )}
+    </section>
   );
 }
-
-export default Projects;
-
+export default withLogger(Projects, 'Projects');

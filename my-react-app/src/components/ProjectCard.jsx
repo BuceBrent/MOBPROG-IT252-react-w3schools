@@ -1,25 +1,12 @@
-function ProjectCard({ title, description, technologies, category, link }) {
+import LegacyBadge from './LegacyBadge';
+
+export default function ProjectCard({ project, onOpen }) {
   return (
-    <div className="project-card">
-      <div className="project-category">{category}</div>
-
-      <h3>{title}</h3>
-
-      <p>{description}</p>
-
-      <div className="project-technologies">
-        {technologies.map((tech, index) => (
-          <span key={index}>{tech}</span>
-        ))}
-      </div>
-
-      {link && (
-        <a href={link} target="_blank" rel="noreferrer">
-          View Project →
-        </a>
-      )}
-    </div>
+    <article className="card">
+      <LegacyBadge label={project.tag} />
+      <h3>{project.title}</h3>
+      <p>{project.summary}</p>
+      <button className="btn" onClick={() => onOpen(project)}>View details</button>
+    </article>
   );
 }
-
-export default ProjectCard;

@@ -1,188 +1,56 @@
+import { useState } from 'react';
+import Modal from '../components/Modal';
+import ContactForm from '../components/ContactForm';
+import withLogger from '../hoc/withLogger';
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import Header from "../components/Header";
-import ProjectCard from "../components/ProjectCard";
-import LegacyBadge from "../components/LegacyBadge";
-import Modal from "../components/Modal";
-import ContactForm from "../components/ContactForm";
+// EDIT THIS: your personal details
+const PROFILE = {
+  name: 'Your Name',
+  headline: "I'm a student learning to build things for the web.",
+  school: 'Your University',
+  course: 'BS Information Technology, 3rd year',
+  about: 'I enjoy turning class projects into real apps. Outside school I play guitar and run a small study group.',
+  skills: ['React', 'JavaScript', 'HTML & CSS', 'Sass', 'Git & GitHub', 'Figma'],
+  education: [
+    { year: '2023 – now', title: 'BS Information Technology', place: 'Your University' },
+    { year: '2019 – 2023', title: 'Senior High School, STEM', place: 'Your High School' }
+  ],
+  achievements: ["Dean's Lister, 2 semesters", 'Hackathon finalist, 2025']
+};
 
 function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const skills = [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "React",
-    "Python",
-    "MySQL",
-    "Bootstrap",
-    "GitHub",
-  ];
-
-  const projects = [
-    {
-      title: "Personal Portfolio",
-      category: "Web Development",
-      description:
-        "A personal portfolio website showcasing my background, skills, and development projects.",
-      technologies: ["React", "CSS", "JavaScript"],
-    },
-    {
-      title: "Expense Tracker",
-      category: "JavaScript",
-      description:
-        "A simple expense tracking application that helps users organize and monitor expenses.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-    },
-    {
-      title: "TechZone Database",
-      category: "Database Management",
-      description:
-        "A database project for a computer accessories store, organizing customers, orders, products, and payments.",
-      technologies: ["MySQL", "Database Design"],
-    },
-  ];
-
+  const [open, setOpen] = useState(false);
   return (
-    <>
-      <Header />
+    <section className="container page">
+      <h1>{PROFILE.headline}</h1>
+      <p className="lead">{PROFILE.course} at {PROFILE.school}. {PROFILE.about}</p>
+      <button className="btn" onClick={() => setOpen(true)}>Contact me</button>
 
-      <main>
-        <section className="hero" id="home">
-          <div className="container hero-content">
-            <LegacyBadge label="Information Technology Student" />
-
-            <p className="hero-greeting">HELLO, I'M</p>
-
-            <h1>
-              Brent Yram <span>Buce.</span>
-            </h1>
-
-            <h2>IT Student & Aspiring Developer</h2>
-
-            <p className="hero-description">
-              I am an Information Technology student at Asia Pacific
-              College who enjoys exploring technology, building
-              websites, and learning new things in the world of IT.
-            </p>
-
-            <div className="hero-buttons">
-              <a href="#projects" className="primary-button">
-                Explore My Work →
-              </a>
-
-              <a href="#contact" className="secondary-button">
-                Contact Me
-              </a>
-            </div>
-
-            <button
-              className="text-button"
-              onClick={() => setIsModalOpen(true)}
-            >
-              More About Me
-            </button>
+      <div className="grid" style={{ marginTop: '3rem' }}>
+        <div className="card">
+          <h2>Skills</h2>
+          <div className="filters" style={{ margin: 0 }}>
+            {PROFILE.skills.map((s) => <span key={s} className="badge">{s}</span>)}
           </div>
-        </section>
+        </div>
+        <div className="card">
+          <h2>Education</h2>
+          {PROFILE.education.map((e) => (
+            <p key={e.title}><strong>{e.title}</strong><br />{e.place}, {e.year}</p>
+          ))}
+        </div>
+        <div className="card">
+          <h2>Achievements</h2>
+          {PROFILE.achievements.map((a) => <p key={a}>{a}</p>)}
+        </div>
+      </div>
 
-        <section id="about">
-          <div className="container">
-            <p className="section-label">GET TO KNOW ME</p>
-            <h2 className="section-title">About Me</h2>
-
-            <p className="about-text">
-              Hi! I'm Brent Yram Buce, an Information Technology
-              student at Asia Pacific College. I am interested in
-              web development, programming, and database management.
-
-              I enjoy learning through hands-on activities and
-              applying what I learn through academic projects.
-              My goal is to continuously improve my technical
-              knowledge and become a skilled IT professional.
-            </p>
-
-            <button
-              className="secondary-button"
-              onClick={() => setIsModalOpen(true)}
-            >
-              Read More
-            </button>
-          </div>
-        </section>
-
-        <section id="skills" className="alternate-section">
-          <div className="container">
-            <p className="section-label">WHAT I WORK WITH</p>
-            <h2 className="section-title">Technical Skills</h2>
-
-            <div className="skills-grid">
-              {skills.map((skill) => (
-                <div className="skill-item" key={skill}>
-                  {skill}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="projects">
-          <div className="container">
-            <p className="section-label">MY RECENT WORK</p>
-            <h2 className="section-title">Featured Projects</h2>
-
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project.title}
-                  {...project}
-                />
-              ))}
-            </div>
-
-            <Link to="/projects" className="primary-button">
-              View All Projects →
-            </Link>
-          </div>
-        </section>
-
-        <section id="contact" className="alternate-section">
-          <div className="container contact-layout">
-            <div>
-              <p className="section-label">LET'S CONNECT</p>
-              <h2 className="section-title">Get In Touch</h2>
-
-              <p className="section-description">
-                Have a question, project idea, or opportunity?
-                Feel free to reach out. I'd be happy to connect!
-              </p>
-            </div>
-
-            <ContactForm />
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <p>© 2026 Brent Yram Buce. All Rights Reserved.</p>
-        <p>Built with React and JavaScript.</p>
-      </footer>
-
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title="A Little More About Me"
-      >
-        <p>
-          I'm Brent, an IT student who enjoys technology,
-          web development, gaming, and music. I believe in
-          continuous learning and improving through experience.
-        </p>
-      </Modal>
-    </>
+      {open && (
+        <Modal title="Contact me" onClose={() => setOpen(false)}>
+          <ContactForm />
+        </Modal>
+      )}
+    </section>
   );
 }
-
-export default Home;
-
+export default withLogger(Home, 'Home');

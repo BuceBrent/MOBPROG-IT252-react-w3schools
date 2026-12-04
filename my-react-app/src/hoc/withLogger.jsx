@@ -1,17 +1,16 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
-function withLogger(WrappedComponent, componentName = "Component") {
+// Higher Order Component: logs mount/unmount of any wrapped component
+export default function withLogger(WrappedComponent, label) {
+  const name = label || WrappedComponent.displayName || WrappedComponent.name || 'Component';
   function WithLogger(props) {
     useEffect(() => {
-      console.log(`${componentName} has been rendered.`);
+      console.log(`[withLogger] ${name} mounted`, props);
+      return () => console.log(`[withLogger] ${name} unmounted`);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
-
     return <WrappedComponent {...props} />;
   }
-
-  WithLogger.displayName = `withLogger(${componentName})`;
-
+  WithLogger.displayName = `withLogger(${name})`;
   return WithLogger;
 }
-
-export default withLogger;

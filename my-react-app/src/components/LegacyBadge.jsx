@@ -1,16 +1,13 @@
-import React, { Component } from "react";
+import { Component } from 'react';
 
-class LegacyBadge extends Component {
+// Class component with state + lifecycle methods
+export default class LegacyBadge extends Component {
+  state = { views: 0 };
+  componentDidMount() { this.setState({ views: 1 }); }
+  componentDidUpdate(prevProps) {
+    if (prevProps.label !== this.props.label) console.log('LegacyBadge label changed');
+  }
   render() {
-    const { label = "IT Student" } = this.props;
-
-    return (
-      <span className="legacy-badge">
-        <span className="badge-dot"></span>
-        {label}
-      </span>
-    );
+    return <span className="badge">{this.props.label} · seen {this.state.views}x</span>;
   }
 }
-
-export default LegacyBadge;
