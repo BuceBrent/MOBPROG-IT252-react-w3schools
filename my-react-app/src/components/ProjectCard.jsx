@@ -1,4 +1,3 @@
-
 function ProjectCard({ title, description, technologies, category, link }) {
   return (
     <div className="project-card">
