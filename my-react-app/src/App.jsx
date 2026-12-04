@@ -44,55 +44,12 @@ function AppContent() {
   }
 
   return (
-    <>
-      {isPending && <div className="loading-bar"></div>}
-
-      <div className="route-navigation">
-        <button onClick={() => handleNavigation("/")}>
-          Home
-        </button>
-
-        <button onClick={() => handleNavigation("/projects")}>
-          Projects
-        </button>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="loading-screen">
-            <h2>Loading Portfolio...</h2>
-            <p>Please wait.</p>
-          </div>
-        }
-      >
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route
-            path="*"
-            element={
-              <div className="loading-screen">
-                <h2>404 - Page Not Found</h2>
-                <button
-                  className="primary-button"
-                  onClick={() => handleNavigation("/")}
-                >
-                  Return Home
-                </button>
-              </div>
-            }
-          />
-        </Routes>
-      </Suspense>
-    </>
-  );
-}
-
-function App() {
-  return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <div className="App">
+      <h1>Hello MOBPROG-IT252!</h1>
+      <h2>Happy 2026 SOCIT FEST</h2>
+      <h2>Have a good weekend and holiday</h2>
+      <h3>My Name is Brent Yram P. Buce</h3>
+    </div>
   );
 }
 
