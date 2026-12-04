@@ -1,30 +1,42 @@
-import { useEffect, useReducer } from 'react';
-import { ThemeContext } from './themeContextValue';
 
-const themeReducer = (state, action) => {
+import { createContext, useContext, useReducer } from "react";
+
+const ThemeContext = createContext();
+
+const initialState = {
+  theme: "dark",
+};
+
+function themeReducer(state, action) {
   switch (action.type) {
-    case 'TOGGLE_THEME':
-      return { ...state, darkMode: !state.darkMode };
-    case 'SET_THEME':
-      return { ...state, darkMode: Boolean(action.payload) };
+    case "TOGGLE_THEME":
+      return {
+        ...state,
+        theme: state.theme === "dark" ? "light" : "dark",
+      };
     default:
       return state;
   }
-};
+}
 
-export const ThemeProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+export function ThemeProvider({ children }) {
+  const [state, dispatch] = useReducer(themeReducer, initialState);
 
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      'data-theme',
-      state.darkMode ? 'dark' : 'light'
-    );
-  }, [state.darkMode]);
+  const toggleTheme = () => {
+    dispatch({ type: "TOGGLE_THEME" });
+  };
 
   return (
-    <ThemeContext.Provider value={{ state, dispatch }}>
-      {children}
+    <ThemeContext.Provider
+      value={{ theme: state.theme, toggleTheme }}
+    >
+      <div className={`app ${state.theme}`}>
+        {children}
+      </div>
     </ThemeContext.Provider>
   );
-};
+}
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}

@@ -1,24 +1,12 @@
-$navy-midnight: #001840;
-$navy-royal: #102a71;
-$gold-rich: #f5c400;
-$gold-soft: #ffdc5f;
-$ivory-cream: #fffdf0;
-$mobile-breakpoint: 768px;
+$primary-color: #3b82f6;
+$secondary-color: #60a5fa;
+$background-dark: #0b1120;
+$surface-dark: #111c30;
+$text-primary: #f8fafc;
+$text-secondary: #94a3b8;
+$border-color: #24334b;
 
-.apc-dossier {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-top: 3px solid $gold-rich;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
+$font-main: "Inter", sans-serif;
 
-  @media (max-width: $mobile-breakpoint) {
-    padding: 1.25rem;
-  }
-}
-
-.apc-dossier-meta {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
+$transition: all 0.3s ease;
+$border-radius: 14px;
