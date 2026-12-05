@@ -1,6 +1,5 @@
 import { Component } from 'react';
 
-// Class component with state + lifecycle methods
 export default class LegacyBadge extends Component {
   state = { views: 0 };
   componentDidMount() { this.setState({ views: 1 }); }

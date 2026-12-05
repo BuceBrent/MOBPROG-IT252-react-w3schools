@@ -4,21 +4,20 @@ import Modal from '../components/Modal';
 import ContactForm from '../components/ContactForm';
 import withLogger from '../hoc/withLogger';
 
-// EDIT THIS: your personal details
+
 const PROFILE = {
-  name: 'Your Name',
-  headline: "I'm a student learning to build things for the web.",
-  school: 'Your University',
-  course: 'BS Information Technology, 3rd year',
-  about: 'I enjoy turning class projects into real apps. Outside school I play guitar and run a small study group.',
-  skills: ['React', 'JavaScript', 'HTML & CSS', 'Sass', 'Git & GitHub', 'Figma'],
-  education: [
-    { year: '2023 – now', title: 'BS Information Technology', place: 'Your University' },
-    { year: '2019 – 2023', title: 'Senior High School, STEM', place: 'Your High School' }
+  name: 'Brent Yram Buce',
+  headline: "A BSIT Student at Asia Pacific College. This project is for our subject Mobile Programming! Hope you enjoy my work :)",
+  school: 'Asia Pacific College',
+  course: 'BS Information Technology, 2nd year',
+  about: "an IT student who enjoys exploring new technology and developing new skills. Aside from academics, I also enjoy playing games on my console like NBA 2k26, GTA 5, Tekken 7, etc. Also I love playing guitar, and spending quality time with my family."
+  skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Sass (SCSS)', 'Python', 'MySQL', 'Git', 'GitHub', 'Vercel', 'Microsoft Power Automate', 'MySQL', 'UI/UX',]
+    { year: '2025 – now', title: 'BS Information Technology', place: 'Asia Pacific College' },
+    { year: '2023 – 2025', title: 'SHS, STEM', place: 'Asia Pacific College' }
   ],
-  email: 'you@example.com',
-  github: 'https://github.com/your-username',
-  achievements: ["Dean's Lister, 2 semesters", 'Hackathon finalist, 2025']
+  email: 'bpbuce@student.apc.edu.ph',
+  github: 'https://github.com/BuceBrent/MOBPROG-IT252-react-w3schools',
+  goal: ["IT Support Specialist", 'Network Engineer']
 };
 
 function Home() {

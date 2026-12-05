@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 
-// Controlled inputs: text, email, textarea, select, radio, checkbox
-// Uncontrolled input + refs: file input, focus management
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', topic: 'project', contact: 'email', message: '', agree: false });
   const [errors, setErrors] = useState({});

@@ -3,7 +3,7 @@ import ProjectCard from '../components/ProjectCard';
 import Modal from '../components/Modal';
 import withLogger from '../hoc/withLogger';
 
-// EDIT THIS: your school and personal projects
+
 const PROJECTS = [
   { id: 1, title: 'Study Planner', tag: 'Personal', summary: 'Plan deadlines and exams with reminders.' },
   { id: 2, title: 'Capstone: Library System', tag: 'School', summary: 'Book borrowing system for our department.' },
