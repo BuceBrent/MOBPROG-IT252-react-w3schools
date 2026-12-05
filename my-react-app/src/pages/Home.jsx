@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Modal from '../components/Modal';
 import ContactForm from '../components/ContactForm';
 import withLogger from '../hoc/withLogger';
@@ -15,6 +16,8 @@ const PROFILE = {
     { year: '2023 – now', title: 'BS Information Technology', place: 'Your University' },
     { year: '2019 – 2023', title: 'Senior High School, STEM', place: 'Your High School' }
   ],
+  email: 'you@example.com',
+  github: 'https://github.com/your-username',
   achievements: ["Dean's Lister, 2 semesters", 'Hackathon finalist, 2025']
 };
 
@@ -22,9 +25,14 @@ function Home() {
   const [open, setOpen] = useState(false);
   return (
     <section className="container page">
+      <p className="eyebrow">Hi, I'm {PROFILE.name}</p>
       <h1>{PROFILE.headline}</h1>
       <p className="lead">{PROFILE.course} at {PROFILE.school}. {PROFILE.about}</p>
-      <button className="btn" onClick={() => setOpen(true)}>Contact me</button>
+      <div className="actions">
+        <Link to="/projects" className="btn">View projects</Link>
+        <button className="btn ghost" onClick={() => setOpen(true)}>Contact me</button>
+        <a className="btn ghost" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
+      </div>
 
       <div className="grid" style={{ marginTop: '3rem' }}>
         <div className="card">

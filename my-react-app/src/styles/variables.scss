@@ -1,9 +1,9 @@
-// Sass: variables, map, @each loop, interpolation, mixin
+// Sass: black / white / blue theme tokens
 $themes: (
-  light: (bg: #eef1f6, surface: #ffffff, text: #14213d, muted: #5a6478, accent: #2f5bff, line: #d3d9e6),
-  dark:  (bg: #0f1420, surface: #181f30, text: #e6eaf2, muted: #9aa5bd, accent: #8fb0ff, line: #2a3450)
+  light: (bg: #ffffff, surface: #ffffff, text: #0a0a0a, muted: #4b5563, accent: #1447e6, on-accent: #ffffff, line: #0a0a0a, soft: #eef3ff),
+  dark:  (bg: #000000, surface: #0a0d14, text: #ffffff, muted: #a3adc2, accent: #4f8cff, on-accent: #000000, line: #26304a, soft: #0d1526)
 );
-$radius: 14px;
+$radius: 10px;
 $bp-mobile: 640px;
 
 @mixin mobile { @media (max-width: $bp-mobile) { @content; } }
