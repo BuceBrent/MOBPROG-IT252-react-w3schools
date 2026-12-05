@@ -47,7 +47,7 @@ function Home() {
           ))}
         </div>
         <div className="card">
-          <h2>Achievements</h2>
+          <h2>Goals</h2>
           {PROFILE.achievements.map((a) => <p key={a}>{a}</p>)}
         </div>
       </div>
