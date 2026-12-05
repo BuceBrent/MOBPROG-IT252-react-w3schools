@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to="/" className={styles.logo}>Your Name</Link>
+        <Link to="/" className={styles.logo}>Brent Buce | MOBPROG </Link>
         <nav className={styles.nav} aria-label="Main">
           <NavLink to="/" end className={cls}>Home</NavLink>
           <NavLink to="/projects" className={cls}>Projects</NavLink>
