@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
-import './styles/variables.scss'; // Sass -> CSS custom properties
+import './styles/variables.scss'; 
 import './styles/global.css';
 
 createRoot(document.getElementById('root')).render(

@@ -16,7 +16,7 @@ export default function App() {
   }, [location]);
 
   useEffect(() => {
-    document.title = location.pathname === '/projects' ? 'Projects | My Portfolio' : 'Home | My Portfolio';
+    document.title = location.pathname === '/projects' ? 'Projects | Brent Portfolio' : 'Home | Brent Portfolio';
     window.scrollTo(0, 0);
   }, [location.pathname]);
 

@@ -3,12 +3,40 @@ import ProjectCard from '../components/ProjectCard';
 import Modal from '../components/Modal';
 import withLogger from '../hoc/withLogger';
 
-
+// EDIT THIS: your school and personal projects
 const PROJECTS = [
-  { id: 1, title: 'Study Planner', tag: 'Personal', summary: 'Plan deadlines and exams with reminders.' },
-  { id: 2, title: 'Capstone: Library System', tag: 'School', summary: 'Book borrowing system for our department.' },
-  { id: 3, title: 'Class Notes Site', tag: 'School', summary: 'Shared notes for my section, built with React.' },
-  { id: 4, title: 'Budget Tracker', tag: 'Personal', summary: 'Track weekly allowance and spending.' }
+  {
+    id: 1,
+    title: "bake'd",
+    tag: 'Personal',
+    summary: 'A responsive bakery website designed to showcase pastry products, business information, and customer inquiries. Developed using HTML, CSS, and Bootstrap 5 to create a user-friendly browsing experience.',
+    tools: ['HTML', 'CSS', 'Bootstrap 5'],
+    link: ''
+  },
+  {
+    id: 2,
+    title: 'GigSkarte',
+    tag: 'School',
+    summary: 'A mobile application that connects users with other users who need help with everyday tasks and errands. I was one of the developers of this mobile app that was created for the SOCIT - SHS Bootcamp S.Y 2024-2025.',
+    tools: [],
+    link: ''
+  },
+  {
+    id: 3,
+    title: 'LINGAP: DSWD Donation Application',
+    tag: 'School',
+    summary: 'A Python-based donation management application designed to help organize donation records and support the management of donation-related information. Developed with the goal of promoting efficient donation tracking and supporting community assistance initiatives. I was one of the developers of this Python app for our subject Data Structures.',
+    tools: ['Python'],
+    link: ''
+  },
+  {
+    id: 4,
+    title: 'TechZone Database',
+    tag: 'School',
+    summary: 'A database design project focused on organizing product information, customer records, suppliers, and sales transactions. Utilizes MySQL Workbench and Entity Relationship Diagrams (ERD) to establish structured database relationships.',
+    tools: ['MySQL Workbench', 'ERD'],
+    link: ''
+  }
 ];
 
 function Projects() {
@@ -31,7 +59,14 @@ function Projects() {
       {selected && (
         <Modal title={selected.title} onClose={() => setSelected(null)}>
           <p>{selected.summary}</p>
-          <p>A {selected.tag.toLowerCase()} project. Add your tools, role, and GitHub / live links here.</p>
+          {selected.tools.length > 0 && (
+            <div className="filters" style={{ margin: '0 0 1rem' }}>
+              {selected.tools.map((t) => <span key={t} className="badge">{t}</span>)}
+            </div>
+          )}
+          {selected.link && (
+            <a className="btn" href={selected.link} target="_blank" rel="noreferrer">View project</a>
+          )}
         </Modal>
       )}
     </section>

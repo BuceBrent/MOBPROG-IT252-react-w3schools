@@ -6,10 +6,10 @@ import withLogger from '../hoc/withLogger';
 
 const PROFILE = {
   name: 'Brent Yram Buce',
-  headline: 'A BSIT Student at Asia Pacific College. This project is for our subject Mobile Programming! Hope you enjoy my work :)',
+  headline: 'A BSIT Student at Asia Pacific College. MOBPROG IT-252',
   school: 'Asia Pacific College',
   course: 'BS Information Technology, 2nd year',
-  about: 'an IT student who enjoys exploring new technology and developing new skills. Aside from academics, I also enjoy playing games on my console like NBA 2k26, GTA 5, Tekken 7, etc. Also I love playing guitar, and spending quality time with my family.',
+  about: 'An IT student who enjoys exploring new technology and developing new skills. Aside from academics, I also enjoy playing games on my console like NBA 2k26, GTA 5, Tekken 7, etc. Also I love playing guitar, and spending quality time with my family.',
   skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Sass (SCSS)', 'Python', 'MySQL', 'Git', 'GitHub', 'Vercel', 'Microsoft Power Automate', 'UI/UX'],
   education: [
     { year: '2025 – now', title: 'BS Information Technology', place: 'Asia Pacific College' },
@@ -17,14 +17,14 @@ const PROFILE = {
   ],
   email: 'bpbuce@student.apc.edu.ph',
   github: 'https://github.com/BuceBrent/MOBPROG-IT252-react-w3schools',
-  goal: ['IT Support Specialist', 'Network Engineer']
+  goal: ['IT Support Specialist', 'Network Engineer', 'Front-End Developer', 'UI/UX Designer']
 };
 
 function Home() {
   const [open, setOpen] = useState(false);
   return (
     <section className="container page">
-      <p className="eyebrow">Hi, I'm {PROFILE.name}</p>
+      <p className="eyebrow">Hi there! I'm {PROFILE.name}</p>
       <h1>{PROFILE.headline}</h1>
       <p className="lead">{PROFILE.course} at {PROFILE.school}. {PROFILE.about}</p>
       <div className="actions">
