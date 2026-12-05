@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 
-const FORM_ID = 'YOUR_FORMSPREE_ID'; // <-- paste your Formspree form ID here
+const FORM_ID = 'mljneddy';
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', topic: 'project', contact: 'email', message: '', agree: false });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [serverError, setServerError] = useState('');
   const refs = { name: useRef(null), email: useRef(null), phone: useRef(null), message: useRef(null) };
 
   const onChange = (e) => {
@@ -28,14 +29,26 @@ export default function ContactForm() {
     if (Object.keys(next).length) return;
 
     setStatus('sending');
+    setServerError('');
     try {
       const res = await fetch(`https://formspree.io/f/${FORM_ID}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          ...form,
+          _subject: `Portfolio message: ${form.topic} (from ${form.name})`
+        })
       });
-      setStatus(res.ok ? 'sent' : 'failed');
+
+      if (res.ok) {
+        setStatus('sent');
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setServerError(data.errors?.map((er) => er.message).join(' ') || data.error || `Error ${res.status}`);
+        setStatus('failed');
+      }
     } catch {
+      setServerError('Network error. Check your connection and try again.');
       setStatus('failed');
     }
   };
@@ -82,7 +95,9 @@ export default function ContactForm() {
         <input type="checkbox" name="agree" checked={form.agree} onChange={onChange} /> I agree to be contacted
       </label>
       {errors.agree && <span className="error">{errors.agree}</span>}
-      {status === 'failed' && <span className="error">Something went wrong. Please try again.</span>}
+      {status === 'failed' && (
+        <span className="error">Could not send your message. {serverError} Please try again.</span>
+      )}
       <button className="btn" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>
