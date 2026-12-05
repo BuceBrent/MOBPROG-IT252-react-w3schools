@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState, useTransition } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import Footer from './components/Footer';
 
-// Code-splitting: pages load only when visited
 const Home = lazy(() => import('./pages/Home'));
 const Projects = lazy(() => import('./pages/Projects'));
 
@@ -11,7 +11,6 @@ export default function App() {
   const [displayLocation, setDisplayLocation] = useState(location);
   const [isPending, startTransition] = useTransition();
 
-  // Transition: keep the old page visible (dimmed) while the next one loads
   useEffect(() => {
     startTransition(() => setDisplayLocation(location));
   }, [location]);
@@ -33,6 +32,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <Footer />
     </>
   );
 }
