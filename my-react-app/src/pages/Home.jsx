@@ -6,10 +6,10 @@ import withLogger from '../hoc/withLogger';
 
 const PROFILE = {
   name: 'Brent Yram Buce',
-  headline: "A BSIT Student at Asia Pacific College. This project is for our subject Mobile Programming! Hope you enjoy my work :)",
+  headline: 'A BSIT Student at Asia Pacific College. This project is for our subject Mobile Programming! Hope you enjoy my work :)',
   school: 'Asia Pacific College',
   course: 'BS Information Technology, 2nd year',
-  about: "an IT student who enjoys exploring new technology and developing new skills. Aside from academics, I also enjoy playing games on my console like NBA 2k26, GTA 5, Tekken 7, etc. Also I love playing guitar, and spending quality time with my family.",
+  about: 'an IT student who enjoys exploring new technology and developing new skills. Aside from academics, I also enjoy playing games on my console like NBA 2k26, GTA 5, Tekken 7, etc. Also I love playing guitar, and spending quality time with my family.',
   skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Sass (SCSS)', 'Python', 'MySQL', 'Git', 'GitHub', 'Vercel', 'Microsoft Power Automate', 'UI/UX'],
   education: [
     { year: '2025 – now', title: 'BS Information Technology', place: 'Asia Pacific College' },
@@ -48,7 +48,7 @@ function Home() {
         </div>
         <div className="card">
           <h2>Goals</h2>
-          {PROFILE.achievements.map((a) => <p key={a}>{a}</p>)}
+          {PROFILE.goal.map((g) => <p key={g}>{g}</p>)}
         </div>
       </div>
 
